@@ -9,7 +9,7 @@ on:
 
 jobs:
   pytest:
-    runs-on: docker-build
+    runs-on: ["fbs", "small", "debian-13-x86_64"]
     strategy:
       matrix:
         # Based on https://versions.do1g.com/
@@ -32,7 +32,7 @@ jobs:
           poetry run pytest --verbose
 
   mypy:
-    runs-on: codeberg-small
+    runs-on: ["fbs", "small", "debian-13-x86_64"]
     steps:
       - name: checkout-code
         uses: https://data.forgejo.org/actions/checkout@v4

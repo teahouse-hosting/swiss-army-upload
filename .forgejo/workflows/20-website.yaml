@@ -17,7 +17,7 @@ concurrency:
 jobs:
   # Build job
   build:
-    runs-on: codeberg-tiny
+    runs-on: ["fbs", "small", "debian-13-x86_64"]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -46,7 +46,7 @@ jobs:
     environment:
       name: teahouse
       url: https://swiss-army-upload.teahouse.cafe
-    runs-on: codeberg-tiny
+    runs-on: ["fbs", "small", "debian-13-x86_64"]
     enable-openid-connect: true
     needs:
       - build

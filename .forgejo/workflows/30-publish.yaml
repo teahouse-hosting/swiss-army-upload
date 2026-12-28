@@ -21,7 +21,7 @@ enable-openid-connect: true
 
 jobs:
   container:
-    runs-on: docker-build
+    runs-on: ["fbs", "small", "debian-13-x86_64"]
 
     steps:
       - name: Checkout repository
@@ -68,7 +68,7 @@ jobs:
           cache-to: type=gha,mode=max
 
   pypi:
-    runs-on: codeberg-tiny-lazy
+    runs-on: ["fbs", "small", "debian-13-x86_64"]
     if: forgejo.event_name != 'schedule'
 
     steps:
